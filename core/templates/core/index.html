@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Barcha filmlar</h1>
+    <a href='{% url "create" %}'><p>Yangi film qo'shish</p></a>
+    <ul>
+        {% for film in filmlar %}
+        <li>
+            <h2>{{film.title}}</h2>
+            <p>{{film.director}}</p>
+            <p>{{film.genre}}</p>
+            <p>{{film.release_date}}</p>
+            <p>{{film.rating}}</p>
+            <textarea>{{film.description}}</textarea>
+            <a href='{% url "read" film.id %}'><p>Batafsil</p></a>
+            <a href='{% url "update" film.id %}'><p>Update</p></a>
+        </li>
+        {% endfor %}
+    </ul>
+</body>
+</html>

@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <form action="{% url "update" %}" method="post">
+        <p>
+            <label for="title">Title</label>
+            <input type="text" name="title" id="title" value={{film.title}}>
+        </p>
+
+       <p>
+            <label for="director">Direktor</label>
+            <input type="text" name="direktor" id="direktor" value={{film.director}}>
+        </p>
+
+        <p>
+            <label for="genre">Janri</label>
+            <input type="text" name="genre" id="genre" value={{film.genre}}>
+        </p>
+
+        <p>
+            <label for="date">Chiqish sanasi</label>
+            <input type="date" name="date" id="date" value={{film.release_date}}>
+        </p>
+
+        <p>
+            <label for="rating">Reytingi:</label>
+            <input type="number" name="rating" id="rating" value={{film.rating}}>
+        </p> 
+        <button>Submit</button>
+    </form>
+</body>
+</html>
